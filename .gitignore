@@ -10,7 +10,7 @@ packaging/_precompiled/
 go.mod.*
 
 # vendor dir
-vendor
+#vendor
 
 # testing
 testdata
