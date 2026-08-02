@@ -60,9 +60,10 @@ func (rm *ResolverModule) IsDisabled() bool {
 
 func prep() error {
 	// Set DNS test connectivity function for the online status check
-	netenv.DNSTestQueryFunc = func(ctx context.Context, fdqn string) (ips []net.IP, ok bool, err error) {
-		return testConnectivity(ctx, fdqn, nil)
-	}
+	// netenv.DNSTestQueryFunc = func(ctx context.Context, fdqn string) (ips []net.IP, ok bool, err error) {
+	// 	return testConnectivity(ctx, fdqn, nil)
+	// }
+	netenv.DNSTestQueryFunc = nil // assumes online
 
 	intel.SetReverseResolver(ResolveIPAndValidate)
 
