@@ -64,7 +64,7 @@ func PreventBypassing(ctx context.Context, conn *network.Connection) (endpoints.
 	case conn.Entity.Port == 53:
 		return endpoints.Denied,
 			"blocked DNS query, manual dns setup required",
-			nsutil.ZeroIP()
+			nsutil.BlockIP()
 	case conn.Entity.Port == 853:
 		// Block connections to port 853 - DNS over TLS.
 		fallthrough
@@ -73,7 +73,7 @@ func PreventBypassing(ctx context.Context, conn *network.Connection) (endpoints.
 		compat.ReportSecureDNSBypassIssue(conn.Process())
 		return endpoints.Denied,
 			"blocked rogue connection to DNS resolver",
-			nsutil.ZeroIP()
+			nsutil.BlockIP()
 	}
 
 	return endpoints.NoMatch, "", nil
