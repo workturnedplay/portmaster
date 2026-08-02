@@ -211,11 +211,11 @@ func (conn *Connection) ReplyWithDNS(ctx context.Context, request *dns.Msg) *dns
 	// Select request responder.
 	switch conn.Verdict {
 	case VerdictBlock:
-		return nsutil.BlockIP().ReplyWithDNS(ctx, request)
+		return nsutil.ZeroIP().ReplyWithDNS(ctx, request)
 	case VerdictDrop:
 		return nil // Do not respond to request.
 	case VerdictFailed:
-		return nsutil.BlockIP().ReplyWithDNS(ctx, request)
+		return nsutil.ZeroIP().ReplyWithDNS(ctx, request)
 	default:
 		// ReplyWithDNS is called when a DNS response to a DNS message is
 		// crafted because the request is either denied or blocked.
