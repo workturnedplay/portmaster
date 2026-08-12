@@ -538,7 +538,7 @@ func checkOnlineStatus(ctx context.Context) {
 	// 3) resolve a query
 
 	// Check if we can resolve the dns check domain.
-	if DNSTestQueryFunc == nil { // good
+	if DNSTestQueryFunc == nil {
 		updateOnlineStatus(StatusOnline, nil, "all checks passed, dns query check disabled")
 		return
 	}
