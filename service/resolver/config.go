@@ -108,6 +108,7 @@ When referring to the DNS server using a domain name, as with DoH, it is highly 
 - Parameters:
 	- "name": give your DNS Server a name that is used for messages and logs
 	- "verify": domain name to verify for "dot", only valid for "dot" and "doh"
+	- "insecure": disable TLS certificate and hostname verification for "dot" and "doh"; only use this for resolvers you explicitly trust
 	- "ip": IP address (if using a domain), so Portmaster does not need to resolve it using the system resolver - this is highly recommended
 	- "blockedif": detect if the name server blocks a query, options:
 		- "empty": server replies with NXDomain status, but without any other record in any section
