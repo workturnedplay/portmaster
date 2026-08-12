@@ -100,6 +100,10 @@ type ResolverInfo struct { //nolint:golint,maligned // TODO
 	// Domain of the dns server if it has one
 	Domain string
 
+	// InsecureSkipVerify disables TLS certificate and hostname verification.
+// This is intended for explicitly configured local DoH/DoT resolvers.
+InsecureSkipVerify bool
+
 	// IPScope is the network scope of the IP address.
 	IPScope netutils.IPScope
 

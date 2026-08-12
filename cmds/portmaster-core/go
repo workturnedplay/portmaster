@@ -1,2 +1,4 @@
-time CGO_ENABLED=0 go build -mod=vendor -o portmaster-core.exe .
+#!/bin/bash
 
+#time CGO_ENABLED=0 go build -mod=vendor -o portmaster-core.exe .
+time ./build

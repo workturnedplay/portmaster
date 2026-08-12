@@ -31,6 +31,7 @@ type Scope struct {
 const (
 	parameterName       = "name"
 	parameterVerify     = "verify"
+	parameterInsecure = "insecure"
 	parameterIP         = "ip"
 	parameterBlockedIf  = "blockedif"
 	parameterSearch     = "search"
@@ -226,6 +227,7 @@ func checkAndSetResolverParamters(u *url.URL, resolver *Resolver) error {
 			parameterBlockedIf,
 			parameterSearch,
 			parameterSearchOnly,
+			parameterInsecure,
 			parameterLinkLocal:
 			// Known key, continue.
 		default:
@@ -236,6 +238,18 @@ func checkAndSetResolverParamters(u *url.URL, resolver *Resolver) error {
 
 	resolver.Info.Domain = query.Get(parameterVerify)
 	paramterServerIP := query.Get(parameterIP)
+
+	if query.Has(parameterInsecure) {
+        insecure := query.Get(parameterInsecure)
+        switch insecure {
+        case "true":
+                resolver.Info.InsecureSkipVerify = true
+        case "false":
+                // Explicitly secure; leave InsecureSkipVerify false.
+        default:
+                return fmt.Errorf(`invalid value for %s: must be "true" or "false"`, parameterInsecure)
+        }
+}
 
 	if u.Scheme == ServerTypeDoT || u.Scheme == ServerTypeDoH {
 		// Check if IP and Domain are set correctly

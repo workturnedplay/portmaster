@@ -158,6 +158,7 @@ func (hr *HTTPSResolver) refreshClient() {
 		TLSClientConfig: &tls.Config{
 			MinVersion: tls.VersionTLS12,
 			ServerName: hr.resolver.Info.Domain,
+			InsecureSkipVerify: hr.resolver.Info.InsecureSkipVerify,
 			// TODO: use portbase rng
 		},
 		IdleConnTimeout:     1 * time.Minute,
